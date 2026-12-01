@@ -1,0 +1,50 @@
+{
+  "skills": {
+    "app-intents-widgets": {
+      "digest": "598eb137336078c94c572ada44bab3ca0061418985cb1b85205971f7229feacf",
+      "mode": "copy",
+      "source_name": "app-intents-widgets"
+    },
+    "ios-accessibility-skill": {
+      "digest": "6b7d9f9557bcf37c5753270aa224150aed6c25f5e4222506a42130d925967bec",
+      "mode": "copy",
+      "source_name": "ios-accessibility-skill"
+    },
+    "ios-animation-graphics-skill": {
+      "digest": "c25f77736a4f80dba9f3c37fd497f621d88a00607521a3430d023d498512b7f7",
+      "mode": "copy",
+      "source_name": "ios-animation-graphics-skill"
+    },
+    "swift-concurrency-migration": {
+      "digest": "efce7bc8e4f15a8392affd00d7c00393f542a97cf4e18e77f21e680b9a0a56f3",
+      "mode": "copy",
+      "source_name": "swift-concurrency-migration"
+    },
+    "swift-modern-architecture-skill": {
+      "digest": "f2fdc7c989260530efdebf2f4eff717681ab602621c03b470a2aad9546b2f0f6",
+      "mode": "copy",
+      "source_name": "swift-modern-architecture-skill"
+    },
+    "swift-performance-optimization-skill": {
+      "digest": "d2d33dee5267df2e4394fe3e046a546cef483a67491b36024c6c6877986b81c4",
+      "mode": "copy",
+      "source_name": "swift-performance-optimization-skill"
+    },
+    "swift-unit-testing-skill": {
+      "digest": "a65d2a6299881db9d6bea3a0138c072bd77687e95df1c5b4916cd2bdbfd85441",
+      "mode": "copy",
+      "source_name": "swift-unit-testing-skill"
+    },
+    "swiftdata-core-data-migrations": {
+      "digest": "ad81588377e2db8ecaec88dffd3639771bc5dade355f113799b888a3bd709a04",
+      "mode": "copy",
+      "source_name": "swiftdata-core-data-migrations"
+    },
+    "swiftui-programming-skill": {
+      "digest": "26432e789fbeaaa60318eb3b30475f4d3efeb7f022929b65993e2fef2d46a32a",
+      "mode": "copy",
+      "source_name": "swiftui-programming-skill"
+    }
+  },
+  "version": 1
+}
