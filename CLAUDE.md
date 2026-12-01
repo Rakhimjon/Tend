@@ -54,7 +54,7 @@ scripts/        make_colors.py (colour sets), make_icon.swift (app icon)
 - Type: system text styles only (Dynamic Type). Bold weights only for titles and numbers.
 - Icon: `scripts/make_icon.swift` draws light, dark and tinted variants. `TendLogo` draws the same glyph in SwiftUI (geometry copied from the script; change both together).
 - Launch: the system launch screen is `SplashBackground` (same blue in both modes), then `SplashView` animates `TendLogo` (ring draws, check lands, ripple) for ~1.25 s and fades into the app. Reduce Motion skips the animation.
-- Home: colour-tinted habit cards that fill toward the daily goal, 🔥 streak badge, ＋/✓ button, context menu (Mark done / Reset day). The week strip shows the selected day's week, swipes to other weeks, and the calendar button opens a graphical date picker for any past day.
+- Home: colour-tinted habit cards that fill toward the daily goal, 🔥 streak badge, ＋/✓ button, context menu (Mark done / Reset day). The week strip is the last 7 days ending today (never future days, like top App Store trackers), swipes back in 7-day blocks, and the calendar button opens a graphical date picker for any past day.
 - Scroll views use `hardTopScrollEdge()` so content never shows through floating toolbar buttons.
 - Calendars: every month is reachable (no forward limit). Future days can be selected and marked as rest days, never checked off. Planned future days are dashed.
 

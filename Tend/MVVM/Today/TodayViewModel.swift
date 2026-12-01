@@ -4,7 +4,7 @@
 //
 //  Created by Rakhim Abdullayev on 01.12.2026.
 //
-//  Builds the week strip and the day's habit cards; any past day is reachable.
+//  Builds the 7-day strip (ends today, never shows future days) and the day's habit cards.
 //
 
 import Foundation
@@ -37,7 +37,6 @@ final class TodayViewModel {
     var doneCount: Int { scheduled.filter(\.isDone).count }
     var progress: Double { scheduled.isEmpty ? 0 : Double(doneCount) / Double(scheduled.count) }
     var isToday: Bool { selectedDay == today }
-    var isThisWeek: Bool { calendar.isDate(selectedDay, equalTo: today, toGranularity: .weekOfYear) }
 
     var message: String {
         if isRestDay { return String(localized: "Rest day. Nothing you skip today counts as a miss.") }
@@ -70,7 +69,7 @@ final class TodayViewModel {
         select(day.date)
     }
 
-    /// Swipe the week strip: +1 next week, -1 previous week. Never past today.
+    /// Swipe the strip: -1 = the 7 days before, +1 = back toward today. Never past today.
     func didSwipeWeek(by weeks: Int) {
         guard let day = calendar.date(byAdding: .weekOfYear, value: weeks, to: selectedDay) else { return }
         select(min(day, today))
@@ -115,19 +114,20 @@ final class TodayViewModel {
         load()
     }
 
-    /// The week that contains the selected day.
+    /// Seven days ending today, or the earlier 7-day block that holds the selected day.
+    /// Future days are never shown: they can't be checked off, and planning lives in the Calendar tab.
     private func makeWeek(habits: [Habit], rest: Set<Date>) -> [TodayModel.Day] {
-        guard let interval = calendar.dateInterval(of: .weekOfYear, for: selectedDay) else { return [] }
-        return (0..<7).compactMap { offset in
-            guard let date = calendar.date(byAdding: .day, value: offset, to: interval.start) else { return nil }
+        let daysBack = calendar.dateComponents([.day], from: selectedDay, to: today).day ?? 0
+        guard let end = calendar.date(byAdding: .day, value: -(daysBack / 7) * 7, to: today) else { return [] }
+        return (-6...0).compactMap { offset in
+            guard let date = calendar.date(byAdding: .day, value: offset, to: end) else { return nil }
             let due = habits.filter {
                 stats.isDue(date, weekdays: Set($0.weekdays), since: $0.createdAt, rest: rest) || $0.doneDays.contains(date)
             }
             let done = due.filter { $0.doneDays.contains(date) }.count
             return TodayModel.Day(
                 date: date,
-                progress: due.isEmpty ? nil : Double(done) / Double(due.count),
-                isFuture: date > today
+                progress: due.isEmpty ? nil : Double(done) / Double(due.count)
             )
         }
     }
