@@ -37,7 +37,6 @@ enum TodayModel {
         let date: Date
         /// `nil` when nothing was due that day.
         let progress: Double?
-        let isFuture: Bool
 
         var id: Date { date }
     }

@@ -79,10 +79,8 @@ struct TodayView: View {
                     .padding(.vertical, AppSpacing.s8)
                     .frame(maxWidth: .infinity)
                     .background(isSelected ? Color.accent.opacity(0.1) : .clear, in: .capsule)
-                    .opacity(day.isFuture ? 0.35 : 1)
                 }
                 .buttonStyle(.plain)
-                .disabled(day.isFuture)
                 .accessibilityLabel(Text(day.date, format: .dateTime.weekday(.wide).day().month()))
                 .accessibilityValue(day.progress.map { Text($0, format: .percent.precision(.fractionLength(0))) } ?? Text("Nothing planned"))
                 .accessibilityAddTraits(isSelected ? .isSelected : [])
@@ -97,8 +95,8 @@ struct TodayView: View {
                 }
             }
         )
-        .accessibilityAction(named: Text("Previous week")) { viewModel.didSwipeWeek(by: -1) }
-        .accessibilityAction(named: Text("Next week")) { viewModel.didSwipeWeek(by: 1) }
+        .accessibilityAction(named: Text("Earlier days")) { viewModel.didSwipeWeek(by: -1) }
+        .accessibilityAction(named: Text("Later days")) { viewModel.didSwipeWeek(by: 1) }
     }
 
     private var datePicker: some View {
