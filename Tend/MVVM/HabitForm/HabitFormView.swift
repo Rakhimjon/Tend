@@ -63,7 +63,7 @@ struct HabitFormView: View {
                             Text(viewModel.weekdaySymbol(weekday))
                                 .font(.subheadline.weight(.medium))
                                 .frame(maxWidth: .infinity, minHeight: 36)
-                                .foregroundStyle(isOn ? Color.white : .primary)
+                                .foregroundStyle(isOn ? Color.appBackground : .primary)
                                 .background(isOn ? viewModel.color.color : Color.appTrack, in: .circle)
                         }
                         .buttonStyle(.plain)
@@ -92,6 +92,8 @@ struct HabitFormView: View {
                                 .frame(width: 34, height: 34)
                                 .foregroundStyle(isOn ? viewModel.color.color : .secondary)
                                 .background(isOn ? viewModel.color.color.opacity(0.14) : .clear, in: .circle)
+                                .frame(maxWidth: .infinity, minHeight: 44)
+                                .contentShape(.rect)
                         }
                         .buttonStyle(.plain)
                         .accessibilityLabel(Text(symbol.label))
@@ -106,7 +108,8 @@ struct HabitFormView: View {
                                 .frame(width: 26, height: 26)
                                 .padding(3)
                                 .overlay { if viewModel.color == color { Circle().stroke(color.color, lineWidth: 2) } }
-                                .frame(maxWidth: .infinity)
+                                .frame(maxWidth: .infinity, minHeight: 44)
+                                .contentShape(.rect)
                         }
                         .buttonStyle(.plain)
                         .accessibilityLabel(color.rawValue)

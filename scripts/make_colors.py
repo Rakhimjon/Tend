@@ -15,7 +15,7 @@ ROOT = os.path.join(os.path.dirname(__file__), "..", "Tend")
 PALETTE = {
     "AppBackground": ("F6F7F9", "0E0F12"),
     "AppSurface":    ("FFFFFF", "1A1C21"),
-    "AppTrack":      ("E7EAF0", "2A2D34"),
+    "AppTrack":      ("DDE1E8", "393D46"),
     # Launch screen + splash. Same in both modes so the hand-off never flashes.
     "SplashBackground": ("3A6FF8", "3A6FF8"),
     "HabitBlue":     ("3A6FF8", "6B95FF"),

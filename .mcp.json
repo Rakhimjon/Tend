@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "argent": {
+      "command": "/Users/abdurahim21kjigmail.com/.local/share/tokless/node/bin/argent",
+      "args": ["mcp"],
+      "env": { "DO_NOT_TRACK": "1" }
+    }
+  }
+}

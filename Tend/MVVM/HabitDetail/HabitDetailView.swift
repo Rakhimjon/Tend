@@ -151,14 +151,14 @@ struct HabitDetailView: View {
             Text(day, format: .dateTime.day())
                 .font(.subheadline.weight(state == .done || isToday ? .semibold : .regular))
                 .monospacedDigit()
-                .foregroundStyle(state == .done ? AnyShapeStyle(Color.white) : AnyShapeStyle(day > viewModel.today ? .secondary : .primary))
+                .foregroundStyle(state == .done ? AnyShapeStyle(Color.appBackground) : AnyShapeStyle(day > viewModel.today ? .secondary : .primary))
                 .frame(width: 36, height: 36)
                 .background {
                     switch state {
                     case .done: Circle().fill(tint)
                     case .missed: Circle().stroke(Color.appTrack, lineWidth: 2)
                     case .rest: Circle().fill(Color.appTrack.opacity(0.5))
-                    case .planned: Circle().stroke(tint.opacity(0.45), style: StrokeStyle(lineWidth: 1.5, dash: [2, 3]))
+                    case .planned: Circle().stroke(tint.opacity(0.7), style: StrokeStyle(lineWidth: 1.5, dash: [2, 3]))
                     case .off, .future: Color.clear
                     }
                 }

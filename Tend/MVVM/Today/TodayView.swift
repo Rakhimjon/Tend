@@ -206,16 +206,17 @@ struct TodayView: View {
             .buttonStyle(.plain)
 
             VStack(alignment: .trailing, spacing: AppSpacing.s4) {
-                if row.streak.count > 0 {
-                    Label {
-                        Text("\(row.streak.count) days").monospacedDigit()
-                    } icon: {
-                        Image(systemName: "flame.fill")
-                    }
-                    .labelStyle(.titleAndIcon)
-                    .font(.caption2.weight(.semibold))
-                    .foregroundStyle(tint)
+                // Always laid out so a card keeps its height when the streak appears.
+                Label {
+                    Text("^[\(row.streak.count) day](inflect: true)").monospacedDigit()
+                } icon: {
+                    Image(systemName: "flame.fill")
                 }
+                .labelStyle(.titleAndIcon)
+                .font(.caption2.weight(.semibold))
+                .foregroundStyle(tint)
+                .opacity(row.streak.count > 0 ? 1 : 0)
+                .accessibilityHidden(row.streak.count == 0)
                 checkButton(row, tint: tint)
             }
         }
@@ -233,7 +234,7 @@ struct TodayView: View {
         .animation(reduceMotion ? nil : .smooth, value: row.count)
         .contextMenu {
             if !row.isDone {
-                Button("Mark done", systemImage: "checkmark") { viewModel.didTapMarkDone(row) }
+                Button("Mark done", systemImage: "checkmark.circle") { viewModel.didTapMarkDone(row) }
             }
             if row.count > 0 {
                 Button("Reset day", systemImage: "arrow.counterclockwise") { viewModel.didTapReset(row) }
@@ -249,6 +250,7 @@ struct TodayView: View {
                 .foregroundStyle(row.isDone ? AnyShapeStyle(tint) : AnyShapeStyle(tint.opacity(0.7)))
                 .contentTransition(.symbolEffect(.replace))
                 .frame(width: 44, height: 44)
+                .contentShape(.rect)
         }
         .buttonStyle(.plain)
         .sensoryFeedback(trigger: row.count) { _, _ in row.isDone ? .success : .impact(weight: .light) }
